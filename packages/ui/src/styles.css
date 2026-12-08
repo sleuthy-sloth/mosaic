@@ -63,9 +63,25 @@
 @layer base {
   /*
    * Focus ring (docs/04 §3.4): 2 px solid --focus-ring with a 2 px offset,
-   * on every interactive element. Components do not restate it per variant.
+   * on every interactive element — including the roles Radix manages
+   * (switch, radio, menu items, options, tabs), which are not plain
+   * buttons. Components do not restate it per variant.
    */
-  :where(button, [role='button'], a, input, select, textarea, [tabindex]):focus-visible {
+  :where(
+      button,
+      [role='button'],
+      a,
+      input,
+      select,
+      textarea,
+      [tabindex],
+      [role='switch'],
+      [role='radio'],
+      [role='option'],
+      [role='menuitem'],
+      [role='menuitemradio'],
+      [role='tab']
+    ):focus-visible {
     outline: 2px solid var(--focus-ring);
     outline-offset: 2px;
   }
@@ -141,6 +157,36 @@
   .mosaic-spinner {
     animation: mosaic-spin 0.9s linear infinite;
   }
+
+  /*
+   * Sheet open/close (docs/04 §5.1 --motion-sheet: 200 ms; docs/04 §5.2
+   * rule 7: only transform and opacity animate). The right inspector
+   * slides in from the right edge; the full-screen sheet fades.
+   */
+  .mosaic-sheet--inspector[data-state='open'] {
+    animation: mosaic-sheet-in var(--motion-sheet) var(--ease-standard);
+  }
+  .mosaic-sheet--inspector[data-state='closed'] {
+    animation: mosaic-sheet-out var(--motion-sheet) var(--ease-standard);
+  }
+  .mosaic-sheet--full[data-state='open'],
+  .mosaic-overlay[data-state='open'] {
+    animation: mosaic-fade var(--motion-sheet) var(--ease-standard);
+  }
+  .mosaic-sheet--full[data-state='closed'],
+  .mosaic-overlay[data-state='closed'] {
+    animation: mosaic-fade var(--motion-sheet) var(--ease-exit);
+  }
+
+  /* Full-screen inspector on phones: CSS only, no JS breakpoint (docs/03 §8). */
+  @media (max-width: 600px) {
+    .mosaic-sheet--inspector {
+      inset: 0;
+      max-width: none;
+      border-left: 0;
+      border-right: 0;
+    }
+  }
 }
 
 @keyframes mosaic-pulse {
@@ -159,11 +205,53 @@
   }
 }
 
-/* docs/04 §5.2 rule 6: reduced motion keeps state visible without movement. */
+@keyframes mosaic-sheet-in {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes mosaic-sheet-out {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+@keyframes mosaic-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* docs/04 §5.2 rule 6: reduced motion keeps state visible without movement
+   — durations drop to 100 ms and the sheet translate becomes opacity only. */
 @media (prefers-reduced-motion: reduce) {
   .mosaic-statusdot--loading,
   .mosaic-skeleton,
   .mosaic-spinner {
     animation: none;
+  }
+
+  .mosaic-overlay,
+  .mosaic-sheet--inspector,
+  .mosaic-sheet--full {
+    animation-duration: 100ms;
+  }
+  .mosaic-sheet--inspector[data-state='open'],
+  .mosaic-sheet--inspector[data-state='closed'] {
+    animation-name: mosaic-fade;
   }
 }

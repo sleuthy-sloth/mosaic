@@ -16,4 +16,25 @@ export { EmptyState, type EmptyStateProps } from './EmptyState';
 export { ErrorState, type ErrorStateProps } from './ErrorState';
 export { StaleBanner, type StaleBannerProps } from './StaleBanner';
 export { ReadOnlyNotice, type ReadOnlyNoticeProps } from './ReadOnlyNotice';
+
+/* Batch 2 — interactive primitives (docs/04 §14 item 3). */
+export { Toggle, type ToggleProps } from './Toggle';
+export { Field, useField, type FieldProps } from './Field';
+export { TextInput, type TextInputProps } from './TextInput';
+export {
+  Select,
+  type SelectOption,
+  type SelectProps,
+} from './Select';
+export {
+  SegmentedControl,
+  type SegmentedOption,
+  type SegmentedControlProps,
+} from './SegmentedControl';
+export { Tabs, type TabItem, type TabsProps } from './Tabs';
+export { Tooltip, type TooltipProps } from './Tooltip';
+export { Menu, type MenuItemDef, type MenuProps } from './Menu';
+export { Sheet, type SheetProps } from './Sheet';
+export { ToastStack, type ToastItem, type ToastStackProps } from './Toast';
+
 export { cn } from './cn';
