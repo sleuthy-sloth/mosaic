@@ -3,6 +3,19 @@ import { cleanup, render, type RenderResult } from '@testing-library/react';
 import { afterEach } from 'vitest';
 import type { ReactElement } from 'react';
 
+/**
+ * jsdom has no Pointer Capture API and no scrollIntoView; Radix Select
+ * calls both while opening and highlighting items. Minimal stubs — the
+ * behaviours under test (keyboard, typeahead, announcements) do not
+ * depend on either.
+ */
+if (!Element.prototype.hasPointerCapture) {
+  Element.prototype.hasPointerCapture = () => false;
+  Element.prototype.setPointerCapture = () => {};
+  Element.prototype.releasePointerCapture = () => {};
+}
+Element.prototype.scrollIntoView ??= () => {};
+
 let main: HTMLElement | null = null;
 
 /**
