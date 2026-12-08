@@ -1,0 +1,26 @@
+# Environment and secrets
+.env
+.env.*
+*.key
+secrets/
+
+# Dependencies and build output
+node_modules/
+dist/
+build/
+coverage/
+.sbom/
+*.tsbuildinfo
+
+# Local data
+*.sqlite
+*.db
+backups/
+*.mosaic.json.bak
+
+# OS and editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

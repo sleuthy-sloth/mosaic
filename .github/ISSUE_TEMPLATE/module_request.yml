@@ -1,0 +1,32 @@
+name: Module request
+description: Propose a first-party or community module for the workspace.
+labels: ["module-request"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Module name
+      description: One or two words, e.g. "Server status".
+    validations:
+      required: true
+  - type: textarea
+    id: job
+    attributes:
+      label: Job to be done
+      description: What a user accomplishes with it, in one sentence.
+    validations:
+      required: true
+  - type: textarea
+    id: data
+    attributes:
+      label: Data source
+      description: Local entities, an existing entity kind, or a network source. Network sources need a credentials story (docs/08 §5); anything touching financial accounts is out of scope before 2.0 (docs/08 §9).
+    validations:
+      required: true
+  - type: textarea
+    id: interop
+    attributes:
+      label: Interop sketch
+      description: Which entity kinds it owns or reads, which ports (value type + kind from the closed vocabulary), which existing modules it plausibly binds to. Most interop should need no wires.
+    validations:
+      required: true

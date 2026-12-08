@@ -1,0 +1,31 @@
+name: Bug report
+description: Something is wrong or behaves contrary to the specification.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, what you got. Plain words; no error dumps pasted as wall text.
+    validations:
+      required: true
+  - type: textarea
+    id: spec
+    attributes:
+      label: Spec reference
+      description: If the behaviour contradicts a governing document, name the doc and section (e.g. docs/06 §8.2). The docs are the specification.
+    validations:
+      required: false
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: textarea
+    id: env
+    attributes:
+      label: Environment
+      description: Browser, OS, instance version. Leave empty during the blueprint phase.
+    validations:
+      required: false

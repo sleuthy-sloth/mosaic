@@ -1,0 +1,24 @@
+name: Feature request
+description: A change to the product. Architecture-level asks need an RFC, not just an issue.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What you are trying to do, and what stands in the way. Not the solution — the problem.
+    validations:
+      required: true
+  - type: textarea
+    id: fit
+    attributes:
+      label: Fit with the product
+      description: Check the non-goals first (docs/02 §2). Explain why this is not on the excluded list.
+    validations:
+      required: true
+  - type: textarea
+    id: alternative
+    attributes:
+      label: What you use today
+    validations:
+      required: false
