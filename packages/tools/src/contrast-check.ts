@@ -122,7 +122,7 @@ for (const theme of ['paper', 'ink'] as const) {
   const n = isDark ? ink : neutral;
   const canvas = n(0);
   const tile = n(1);
-  const step = isDark ? 400 : 500; // accent step per theme (docs/04 §3.2)
+  const textKey = isDark ? 'text-ink' : 'text-paper'; // accent text step (docs/04 §3.2)
 
   // Theme-wide text and status pairs.
   check({ theme, glaze: '-', pair: 'primary-text/canvas', fg: n(11), bg: canvas, min: TEXT });
@@ -130,12 +130,14 @@ for (const theme of ['paper', 'ink'] as const) {
   check({ theme, glaze: '-', pair: 'status-error/canvas', fg: error, bg: canvas, min: UI });
   check({ theme, glaze: '-', pair: 'status-error/tile', fg: error, bg: tile, min: UI });
 
-  // Per-glaze accent text and focus-ring pairs.
+  // Per-glaze accent-text and focus-ring pairs. Fills (500/400) are not
+  // required to pass as text; the dedicated text step is (docs/04 §3.2).
   for (const glaze of glazeNames) {
-    const accent = tokens.color.glaze[glaze]![String(step)]!.value;
-    check({ theme, glaze, pair: 'accent-text/tile', fg: accent, bg: tile, min: TEXT });
-    check({ theme, glaze, pair: 'focus-ring/canvas', fg: accent, bg: canvas, min: UI });
-    check({ theme, glaze, pair: 'focus-ring/tile', fg: accent, bg: tile, min: UI });
+    const accentText = tokens.color.glaze[glaze]![textKey]!.value;
+    check({ theme, glaze, pair: 'accent-text/tile', fg: accentText, bg: tile, min: TEXT });
+    check({ theme, glaze, pair: 'accent-text/canvas', fg: accentText, bg: canvas, min: TEXT });
+    check({ theme, glaze, pair: 'focus-ring/canvas', fg: accentText, bg: canvas, min: UI });
+    check({ theme, glaze, pair: 'focus-ring/tile', fg: accentText, bg: tile, min: UI });
   }
 }
 

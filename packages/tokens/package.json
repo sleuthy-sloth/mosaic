@@ -1,5 +1,6 @@
 {
   "name": "@mosaic/tokens",
+  "type": "module",
   "version": "0.1.0",
   "license": "Apache-2.0",
   "main": "dist/index.js",
@@ -7,7 +8,10 @@
   "exports": {
     ".": "./dist/index.js"
   },
-  "files": ["dist", "tokens.json"],
+  "files": [
+    "dist",
+    "tokens.json"
+  ],
   "scripts": {
     "build": "node scripts/generate-tokens.js"
   }
