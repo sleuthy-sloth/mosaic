@@ -3,7 +3,7 @@ import { Slot } from '@radix-ui/react-slot';
 import { Loader2 } from 'lucide-react';
 import { cn } from './cn';
 
-export type ButtonVariant = 'primary' | 'secondary' | 'ghost';
+export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'destructive';
 export type ButtonSize = 'sm' | 'md' | 'lg';
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
@@ -25,6 +25,11 @@ const variants: Record<ButtonVariant, string> = {
   // Fill voice uses --accent; the label is --on-accent, the extreme neutral
   // the contrast checker proved ≥ 4.5:1 against the fill for this theme+glaze.
   primary: 'bg-accent text-on-accent',
+  // Destructive: the dedicated darker fill (--status-error-strong, docs/04
+  // §3.3); the label is --on-status-error, the theme's light extreme neutral,
+  // enforced >= 4.5:1 by the contrast checker. The 58% status red stays
+  // reserved for status indicators.
+  destructive: 'bg-status-error-strong text-on-status-error',
   secondary: 'border border-surface-border-hairline bg-surface-tile text-text-primary hover:bg-surface-tile-raised',
   ghost: 'text-text-primary hover:bg-surface-tile',
 };

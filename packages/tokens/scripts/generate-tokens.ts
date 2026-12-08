@@ -119,6 +119,12 @@ function generateTheme(themeName, glazeName, useInkNeutrals = false) {
   const statusError = json.color.status.error;
   lines.push(`  /* Status */`);
   lines.push(`  --status-error: ${statusError.value};`);
+  // Destructive-control fill: darker than the 58% status red so the theme's
+  // light extreme neutral passes >= 4.6:1 as the label. The value and the
+  // enforced pair live in packages/tools/src/contrast-check.ts.
+  const errorStrong = useInkNeutrals ? json.color.status['error-strong-ink'] : json.color.status['error-strong-paper'];
+  lines.push(`  --status-error-strong: ${errorStrong.value};`);
+  lines.push(`  --on-status-error: var(--color-neutral-${useInkNeutrals ? 11 : 0});`);
   lines.push(`  --status-loading: var(--accent);`);
   lines.push(`  --status-stale: oklch(70% 0.14 85);`);
   lines.push(`  --status-degraded: oklch(70% 0.14 85);`);

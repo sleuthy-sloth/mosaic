@@ -215,6 +215,19 @@ for (const theme of ['graphite', 'high-contrast'] as const) {
   onAccentChoices.push({ theme, glaze: 'graphite', which: choice.which });
 }
 
+// Destructive Button: label on the error-strong fill (docs/04 §3.3). The
+// fill is the dedicated darker step (error-strong-paper/ink); the label is
+// the theme's light extreme neutral, chosen when the step was computed.
+// Enforced at the 4.5:1 text floor.
+for (const theme of ['paper', 'ink'] as const) {
+  const n: Ramp = theme === 'ink' ? ink : neutral;
+  const label = theme === 'ink' ? n(11) : n(0);
+  const fill = theme === 'ink'
+    ? tokens.color.status['error-strong-ink']!.value
+    : tokens.color.status['error-strong-paper']!.value;
+  check({ theme, glaze: '-', pair: 'destructive-label/error-strong-fill', fg: label, bg: fill, min: TEXT });
+}
+
 // The exclamation mark inside the error StatusDot is a non-text indicator on
 // the error fill: it is checked at the 3:1 UI floor (WCAG 1.4.11), not 4.5:1.
 for (const theme of ['paper', 'ink'] as const) {

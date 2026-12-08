@@ -101,6 +101,9 @@ Status is shown with colour **and** shape:
 | stale | amber | half-filled dot | "As of 14:20" |
 | degraded | amber | dot with dash | "Partial data" |
 | error | red (`oklch(58% 0.16 25)`) | filled dot with exclamation | the error summary |
+| destructive (control fill, not a status) | error-strong: Paper `oklch(57% 0.16 25)`, Ink `oklch(56% 0.16 25)` | filled control | — |
+
+The 58% red (`--status-error`) is reserved for status indicators; destructive controls use the darker `--status-error-strong` fill (`error-strong-paper`/`error-strong-ink` in tokens.json) with the theme's light extreme neutral as the label (`--on-status-error`), enforced at ≥ 4.5:1 by the build-time check ([§3.4](#34-contrast-rules-enforced)).
 
 ### 3.4 Contrast rules (enforced)
 - Body text ≥ 4.5:1; large text ≥ 3:1; UI boundaries and focus rings ≥ 3:1 against adjacent colours.

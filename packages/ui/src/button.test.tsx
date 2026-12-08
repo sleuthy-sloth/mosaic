@@ -11,6 +11,7 @@ describe('Button fixtures (docs/04 §13 item 5: a fixture per state)', () => {
         <Button variant="primary">Primary</Button>
         <Button variant="secondary">Secondary</Button>
         <Button variant="ghost">Ghost</Button>
+        <Button variant="destructive">Delete</Button>
         <Button size="sm">Small</Button>
         <Button size="md">Medium</Button>
         <Button size="lg">Large</Button>
@@ -34,6 +35,28 @@ describe('Button fixtures (docs/04 §13 item 5: a fixture per state)', () => {
     const button = view.getByRole('button');
     expect(button.className).toContain('bg-accent');
     expect(button.className).toContain('text-on-accent');
+  });
+
+  it('destructive uses the error-strong fill with the on-status-error label', () => {
+    const view = renderFixture(<Button variant="destructive">Delete</Button>);
+    const button = view.getByRole('button');
+    expect(button.className).toContain('bg-status-error-strong');
+    expect(button.className).toContain('text-on-status-error');
+  });
+
+  it('destructive activates on Enter and Space like the other variants', async () => {
+    const user = userEvent.setup();
+    const onClick = vi.fn();
+    const view = renderFixture(
+      <Button variant="destructive" onClick={onClick}>
+        Delete
+      </Button>,
+    );
+    const button = view.getByRole('button');
+    button.focus();
+    await user.keyboard('{Enter}');
+    await user.keyboard(' ');
+    expect(onClick).toHaveBeenCalledTimes(2);
   });
 
   it('loading shows a spinner, sets aria-busy and blocks activation', async () => {
