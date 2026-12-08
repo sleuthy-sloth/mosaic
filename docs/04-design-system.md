@@ -299,6 +299,6 @@ Part of CI ([10 §4](10-testing-performance.md#4-ui-and-accessibility-tests)):
 
 1. Tokens file with all themes and glazes, generated CSS, contrast report.
 2. Icon set: 9 first-party module icons and the mark, drawn to the stroke spec.
-3. Component inventory for `packages/ui`: Button, IconButton, Menu, Sheet, Palette, Tabs, Toggle, Field, Select, SegmentedControl, Tooltip, Toast, Badge, StatusDot, Skeleton, EmptyState, ErrorState, Frame chrome. Built on Radix UI primitives (MIT), styled with tokens. Each of these libraries is recorded in ADR-0015 ([05 §11](05-architecture.md#11-architecture-decision-records-adrs-to-write-first)).
+3. Component inventory for `packages/ui`: Button, IconButton, Menu, Sheet, Palette, Tabs, Toggle, Field, Select, SegmentedControl, Tooltip, Toast, Badge, StatusDot, Skeleton, EmptyState, ErrorState, Frame chrome. Built on Radix UI primitives (MIT), styled with tokens. Batch 1 landed: Button, IconButton, Badge, StatusDot, Skeleton, EmptyState, ErrorState, StaleBanner, ReadOnlyNotice (week 2). Each of these libraries is recorded in ADR-0015 ([05 §11](05-architecture.md#11-architecture-decision-records-adrs-to-write-first)).
 4. A one-page "Module visual checklist" for module authors, derived from §9.
 5. Clickable prototype of S1, S3 (Use and Edit), S4, and the mobile stack, for usability test in Milestone 2.
