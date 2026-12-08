@@ -1,0 +1,16 @@
+{
+  "files": [],
+  "references": [
+    { "path": "./packages/schema" },
+    { "path": "./packages/tokens" },
+    { "path": "./packages/engine" },
+    { "path": "./packages/sdk" },
+    { "path": "./packages/sdk-testing" },
+    { "path": "./packages/ui" },
+    { "path": "./packages/modules" },
+    { "path": "./packages/test-utils" },
+    { "path": "./packages/tools" },
+    { "path": "./apps/server" },
+    { "path": "./apps/web" }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "allowSyntheticDefaultImports": true,
+    "esModuleInterop": true,
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true,
+    "composite": true
+  },
+  "references": [
+    { "path": "./packages/schema" },
+    { "path": "./packages/tokens" },
+    { "path": "./packages/engine" },
+    { "path": "./packages/sdk" },
+    { "path": "./packages/sdk-testing" },
+    { "path": "./packages/ui" },
+    { "path": "./packages/modules" },
+    { "path": "./packages/test-utils" },
+    { "path": "./apps/server" },
+    { "path": "./apps/web" }
+  ]
+}

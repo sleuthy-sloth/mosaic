@@ -12,6 +12,9 @@ coverage/
 .sbom/
 *.tsbuildinfo
 
+# Generated token CSS (pnpm tokens:build)
+/packages/tokens/tokens.css
+
 # Local data
 *.sqlite
 *.db

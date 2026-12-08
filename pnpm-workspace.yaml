@@ -1,0 +1,15 @@
+packages:
+  - apps/web
+  - apps/server
+  - packages/engine
+  - packages/schema
+  - packages/sdk
+  - packages/sdk-testing
+  - packages/ui
+  - packages/tokens
+  - packages/modules
+  - packages/test-utils
+  - plugins
+  - templates
+  - deploy
+  - packages/tools
