@@ -45,7 +45,6 @@ const item =
 export const SegmentedControl = forwardRef<HTMLDivElement, SegmentedControlProps>(
   function SegmentedControl({ options, value, onValueChange, disabled, className, ...props }, ref) {
     if (process.env.NODE_ENV !== 'production' && options.length > 4) {
-      // eslint-disable-next-line no-console
       console.warn(
         `SegmentedControl: ${options.length} options exceeds the 4-option cap of docs/03 §5.1; use Select.`,
       );

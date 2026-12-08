@@ -26,7 +26,7 @@ export interface TooltipProps {
   className?: string;
 }
 
-const content =
+const contentClass =
   'z-50 max-w-[240px] rounded-control border border-surface-border-hairline bg-surface-tile-raised px-2.5 py-1.5 ' +
   'text-small text-text-primary';
 
@@ -44,7 +44,7 @@ export function Tooltip({
       <TooltipPrimitive.Root open={open} defaultOpen={defaultOpen} onOpenChange={onOpenChange}>
         <TooltipPrimitive.Trigger asChild>{children}</TooltipPrimitive.Trigger>
         <TooltipPrimitive.Portal>
-          <TooltipPrimitive.Content sideOffset={4} className={cn(content, className)}>
+          <TooltipPrimitive.Content sideOffset={4} className={cn(contentClass, className)}>
             {content}
           </TooltipPrimitive.Content>
         </TooltipPrimitive.Portal>

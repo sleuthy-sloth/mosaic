@@ -47,9 +47,6 @@ const itemBase =
   'data-[highlighted]:bg-surface-tile data-[disabled]:pointer-events-none ' +
   'data-[disabled]:text-surface-disabled';
 
-const label =
-  'flex h-7 select-none items-center px-3 text-small font-medium text-text-secondary';
-
 const separator = 'mx-1 my-1 h-px border-t border-surface-border-hairline';
 
 const shortcutClass = 'ml-auto pl-4 font-mono text-micro text-text-secondary';

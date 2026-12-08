@@ -1,7 +1,7 @@
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import userEvent from '@testing-library/user-event';
 import { getRoles } from '@testing-library/dom';
-import { act, screen } from '@testing-library/react';
+import { screen } from '@testing-library/react';
 import { Tooltip } from './Tooltip';
 import { expectAccessible, renderFixture } from './test/ui';
 
