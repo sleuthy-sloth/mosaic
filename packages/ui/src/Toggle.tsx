@@ -9,8 +9,11 @@ import { cn } from './cn';
  * (aria-label or a wrapping Field label). State is never colour-only: the
  * thumb position moves with the state and aria-checked carries it.
  *
- * The checked track uses the accent fill; the thumb is the canvas extreme
- * (docs/04 §2 tier: semantic tokens only).
+ * The checked track uses the accent fill; the thumb on a checked track is
+ * --on-accent, the checker-enforced per-glaze extreme (a light thumb measures
+ * 2.62:1 on Paper/amber, under the 3:1 non-text floor). Unchecked, the thumb
+ * sits on the raised tile with a hairline border; the state is carried by
+ * position, the hairline, and aria-checked, never colour alone.
  */
 export type ToggleProps = Omit<React.ComponentProps<typeof Switch.Root>, 'asChild'>;
 
@@ -25,6 +28,7 @@ const thumb =
   'pointer-events-none block size-4 translate-x-0.5 rounded-full ' +
   'border border-surface-border-hairline bg-surface-canvas ' +
   'transition-transform duration-[var(--motion-fast)] ' +
+  'data-[state=checked]:border-transparent data-[state=checked]:bg-on-accent ' +
   'data-[state=checked]:translate-x-[18px]';
 
 export const Toggle = forwardRef<HTMLButtonElement, ToggleProps>(function Toggle(
