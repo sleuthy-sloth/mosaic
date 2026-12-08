@@ -145,6 +145,84 @@ for (const theme of ['paper', 'ink'] as const) {
 const amberPaper = tokens.color.glaze.amber!['500']!.value;
 check({ theme: 'paper', glaze: 'amber', pair: 'chip-text/amber', fg: neutral(11), bg: amberPaper, min: TEXT });
 
+// --- Label-on-fill rule (docs/04 §3.2, enforced) ---
+//
+// Any text label placed on an accent fill (primary Button, Badge with accent
+// fill, chip on amber) must reach 4.5:1 against that fill. The label colour is
+// one of the theme's two extreme neutrals: the checker picks the extreme that
+// passes and, when both pass, prefers the dark label in Paper and the light
+// label in Ink. A fill that neither extreme can pass fails the build — the
+// threshold is never relaxed and no third colour is invented here. The chosen
+// extremes are emitted by the token generator as --on-accent; keep the two in
+// sync.
+
+type Ramp = (step: number) => string;
+
+// Ink accent fills (the 400 step is the Ink accent) — mirrored from
+// packages/tokens/scripts/generate-tokens.ts.
+const inkFills: Record<string, string> = {
+  clay: 'oklch(72% 0.13 40)',
+  moss: 'oklch(72% 0.11 150)',
+  lake: 'oklch(70% 0.12 235)',
+  plum: 'oklch(70% 0.14 320)',
+  amber: 'oklch(80% 0.14 85)',
+  graphite: 'oklch(78% 0 0)',
+};
+
+interface LabelChoice {
+  label: string;
+  which: 'dark' | 'light';
+}
+
+function onFillLabel(theme: 'paper' | 'ink', n: Ramp, fill: string): LabelChoice {
+  // Light and dark extreme of the theme's own ramp (the Ink ramp is inverted,
+  // so its light extreme is step 11 and its dark extreme is step 0).
+  const dark = theme === 'ink' ? n(0) : n(11);
+  const light = theme === 'ink' ? n(11) : n(0);
+  const darkRatio = contrastRatio(dark, fill);
+  const lightRatio = contrastRatio(light, fill);
+  const darkPasses = darkRatio >= TEXT;
+  const lightPasses = lightRatio >= TEXT;
+  if (darkPasses && lightPasses) {
+    return theme === 'ink' ? { label: light, which: 'light' } : { label: dark, which: 'dark' };
+  }
+  if (darkPasses) return { label: dark, which: 'dark' };
+  if (lightPasses) return { label: light, which: 'light' };
+  // Neither extreme reaches 4.5:1 — record the failing choice so the report
+  // names the fill, and let `check` fail the run.
+  return { label: dark, which: 'dark' };
+}
+
+const onAccentChoices: Array<{ theme: string; glaze: string; which: string }> = [];
+
+for (const theme of ['paper', 'ink'] as const) {
+  const isDark = theme === 'ink';
+  const n: Ramp = isDark ? ink : neutral;
+  for (const glaze of glazeNames) {
+    const fill = isDark ? inkFills[glaze]! : tokens.color.glaze[glaze]!['500']!.value;
+    const choice = onFillLabel(theme, n, fill);
+    check({ theme, glaze, pair: `button-label/accent-fill (${choice.which})`, fg: choice.label, bg: fill, min: TEXT });
+    onAccentChoices.push({ theme, glaze, which: choice.which });
+  }
+}
+
+// The graphite and high-contrast themes are generated on the Paper ramp with
+// the graphite glaze (packages/tokens/scripts/generate-tokens.ts).
+for (const theme of ['graphite', 'high-contrast'] as const) {
+  const fill = tokens.color.glaze.graphite!['500']!.value;
+  const choice = onFillLabel('paper', neutral, fill);
+  check({ theme, glaze: 'graphite', pair: `button-label/accent-fill (${choice.which})`, fg: choice.label, bg: fill, min: TEXT });
+  onAccentChoices.push({ theme, glaze: 'graphite', which: choice.which });
+}
+
+// The exclamation mark inside the error StatusDot is a non-text indicator on
+// the error fill: it is checked at the 3:1 UI floor (WCAG 1.4.11), not 4.5:1.
+for (const theme of ['paper', 'ink'] as const) {
+  const n: Ramp = theme === 'ink' ? ink : neutral;
+  const choice = onFillLabel(theme, n, error);
+  check({ theme, glaze: '-', pair: `status-glyph/status-error-fill (${choice.which})`, fg: choice.label, bg: error, min: UI });
+}
+
 // High-contrast theme: neutrals at the 0/11 extremes (docs/04 §3.4).
 check({ theme: 'high-contrast', glaze: '-', pair: 'primary-text/canvas (light variant)', fg: neutral(11), bg: neutral(0), min: TEXT });
 check({ theme: 'high-contrast', glaze: '-', pair: 'primary-text/canvas (dark variant)', fg: ink(11), bg: ink(0), min: TEXT });
@@ -166,8 +244,18 @@ for (const f of failures) {
   );
 }
 
+const fmtGlazes = (theme: string): string =>
+  onAccentChoices
+    .filter((c) => c.theme === theme)
+    .map((c) => `${c.glaze}=${c.which}`)
+    .join(' ');
+
 if (failures.length > 0) {
   console.error(`\n${failures.length} of ${results.length} contrast pairs failed (docs/04 §3.4).`);
   process.exit(1);
+}
+console.error('Label on accent fill (--on-accent):');
+for (const theme of [...new Set(onAccentChoices.map((c) => c.theme))]) {
+  console.error(`  ${theme}: ${fmtGlazes(theme)}`);
 }
 console.error(`\nAll ${results.length} contrast pairs pass (docs/04 §3.4).`);
