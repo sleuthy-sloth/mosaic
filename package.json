@@ -8,7 +8,7 @@
   "scripts": {
     "lint": "eslint .",
     "typecheck": "tsc -b",
-    "test": "vitest run --passWithNoTests",
+    "test": "pnpm --filter @mosaic/ui build:css && vitest run --passWithNoTests",
     "build": "tsc -b",
     "tokens:build": "node packages/tokens/scripts/generate-tokens.ts",
     "tokens:check": "node packages/tools/src/contrast-check.ts"
