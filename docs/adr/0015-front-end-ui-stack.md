@@ -8,7 +8,7 @@ docs/05-architecture.md §1 table shows: "UI framework: React 19", "Styling: Tai
 
 ## Decision
 
-The front-end UI stack uses React 19 (MIT), Tailwind CSS v4 (MIT), Radix UI (MIT), Lucide Icons (ISC), and Geist / Geist Mono fonts (SIL OFL with MIT variant). Inter (OFL) is available as a fallback.
+The front-end UI stack uses React 19 (MIT), Tailwind CSS v4 (MIT), Radix UI (MIT), Lucide Icons (ISC), and Geist / Geist Mono fonts (SIL OFL only; OFL status re-checked before first public release per docs/04 §1.3, UD-02/R-10). Inter (OFL) is available as a fallback.
 
 ## Consequences
 
