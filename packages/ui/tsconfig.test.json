@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "composite": false,
+    "noEmit": true,
+    "outDir": null,
+    "rootDir": null,
+    "types": ["@testing-library/jest-dom/vitest"]
+  },
+  "include": ["src"],
+  "exclude": ["dist"]
+}

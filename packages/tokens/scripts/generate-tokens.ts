@@ -31,6 +31,17 @@ const inkNeutrals = {
   "11": "oklch(97% 0.004 80)"
 };
 
+// Winning label extreme on an accent fill, per theme family and glaze: the
+// neutral step that passes 4.5:1 against the fill, as computed by the
+// label-on-fill pairs in packages/tools/src/contrast-check.ts. Keep in sync
+// with that checker. In Ink every fill needs the dark extreme (step 0); in
+// Paper the dark extreme wins except for plum and graphite, where only the
+// light extreme reaches 4.5:1.
+const onAccentTable: Record<string, Record<string, number>> = {
+  paper: { clay: 11, moss: 11, lake: 11, plum: 0, amber: 11, graphite: 0 },
+  ink: { clay: 0, moss: 0, lake: 0, plum: 0, amber: 0, graphite: 0 },
+};
+
 // Define ink 400 values for each glaze (lighter than 500 in dark theme)
 const inkGlazes = {
   clay: "oklch(72% 0.13 40)",
@@ -97,11 +108,23 @@ function generateTheme(themeName, glazeName, useInkNeutrals = false) {
   lines.push(`  /* Accent text and focus ring — the accessibility-safe accent */`);
   lines.push(`  --accent-text: ${useInkNeutrals ? glaze['text-ink'].value : glaze['text-paper'].value};`);
   lines.push(`  --focus-ring: var(--accent-text);`);
+
+  // Label on the accent fill (primary Button, accent Badge, chip on amber):
+  // the extreme neutral that passes 4.5:1 against the fill, as chosen by the
+  // label-on-fill pairs in packages/tools/src/contrast-check.ts.
+  const onAccentStep = onAccentTable[useInkNeutrals ? 'ink' : 'paper']![glazeName]!;
+  lines.push(`  --on-accent: var(--color-neutral-${onAccentStep});`);
   
   // Add status colors
   const statusError = json.color.status.error;
   lines.push(`  /* Status */`);
   lines.push(`  --status-error: ${statusError.value};`);
+  // Destructive-control fill: darker than the 58% status red so the theme's
+  // light extreme neutral passes >= 4.6:1 as the label. The value and the
+  // enforced pair live in packages/tools/src/contrast-check.ts.
+  const errorStrong = useInkNeutrals ? json.color.status['error-strong-ink'] : json.color.status['error-strong-paper'];
+  lines.push(`  --status-error-strong: ${errorStrong.value};`);
+  lines.push(`  --on-status-error: var(--color-neutral-${useInkNeutrals ? 11 : 0});`);
   lines.push(`  --status-loading: var(--accent);`);
   lines.push(`  --status-stale: oklch(70% 0.14 85);`);
   lines.push(`  --status-degraded: oklch(70% 0.14 85);`);
