@@ -1,5 +1,6 @@
 {
   "name": "@mosaic/tools",
+  "type": "module",
   "version": "0.1.0",
   "license": "AGPL-3.0-only",
   "main": "dist/index.js",
@@ -7,7 +8,9 @@
   "exports": {
     ".": "./dist/index.js"
   },
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
   "bin": {
     "mosaic-generate-tokens": "./dist/generate-tokens.js",
     "mosaic-contrast-check": "./dist/contrast-check.js"

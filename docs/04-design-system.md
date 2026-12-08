@@ -76,9 +76,20 @@ Six accent families, the only saturated colours in the product. A workspace choo
 | Amber | 85 | `oklch(70% 0.14 85)` | `oklch(80% 0.14 85)` | text on amber uses neutral-11, never white |
 | Graphite | 0 (chroma 0) | `oklch(42% 0 0)` | `oklch(78% 0 0)` | for users who want no colour |
 
-Accent text (links, selected states) must reach 4.5:1 on tile surfaces; the per-theme build check enforces this, and an amber accent on paper uses a darker step for text.
+Accent text (links, selected states) must reach 4.5:1 on tile surfaces; the per-theme build check enforces this. It is carried by a **dedicated `accent-text` step per glaze**, not by the 500/400 fills: fills keep the family voice for surfaces, chips and icons; anything a user must read or see as an indicator — links, selected states, the focus ring — uses the text step. (This generalises the earlier amber-only exception; with correct WCAG math the Paper 500s of clay, moss, lake and amber measure 3.52 / 3.45 / 3.84 / 2.47 on tiles, and darkening the 500s would break dark chip text instead.)
 
-**Build-time check, week 1:** with the correct WCAG math, the Paper-theme 500 steps of clay, moss, lake and amber do not reach 4.5:1 as accent text on tiles (measured 3.52, 3.45, 3.84 and 2.47), and amber also misses the 3:1 focus-ring minimum (2.62). Darkening the 500s is not an option either — clay at 4.5:1-compliant lightness would drop dark chip text to ~3.6:1. A darker per-family text/focus step in Paper is the likely fix; that decision is pending, and the contrast check reports these pairs as failures until it lands.
+Per-glaze text steps (verified by the build-time check, `packages/tools`):
+
+| Glaze | Paper `text-paper` | On tile | Ink `text-ink` | On tile |
+|---|---|---|---|---|
+| Clay | `oklch(54.5% 0.13 40)` | 4.6:1 | = 400 step | 7.35:1 |
+| Moss | `oklch(52% 0.11 150)` | 4.6:1 | = 400 step | 8.06:1 |
+| Lake | `oklch(52.5% 0.12 235)` | 4.6:1 | = 400 step | 7.31:1 |
+| Plum | `oklch(55% 0.14 320)` | 4.6:1 | = 400 step | 6.73:1 |
+| Amber | `oklch(53.5% 0.14 85)` | 4.6:1 | = 400 step | 10.15:1 |
+| Graphite | = 500 step | 7.76:1 | = 400 step | 9.55:1 |
+
+The focus ring (`--focus-ring`) is bound to `--accent-text`, so the 3:1 UI floor on canvas and tile holds for every glaze by construction.
 
 ### 3.3 Status
 Status is shown with colour **and** shape:
@@ -93,7 +104,7 @@ Status is shown with colour **and** shape:
 
 ### 3.4 Contrast rules (enforced)
 - Body text ≥ 4.5:1; large text ≥ 3:1; UI boundaries and focus rings ≥ 3:1 against adjacent colours.
-- The focus ring is 2 px solid `--focus-ring` (accent-based, ≥ 3:1 on every surface) with a 2 px offset in `--surface-canvas`.
+- The focus ring is 2 px solid `--focus-ring` (bound to the per-glaze `accent-text` step, ≥ 3:1 on every surface by construction) with a 2 px offset in `--surface-canvas`.
 - High-contrast theme: neutrals move to 0 and 11 extremes; borders become 2 px; glaze accent is replaced by full-contrast foreground.
 - The status colours are indicators shown with shape (§3.3), not text, so the build checks them at the 3:1 UI boundary rather than 4.5:1.
 

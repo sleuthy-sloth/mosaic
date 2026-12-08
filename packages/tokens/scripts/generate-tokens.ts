@@ -79,7 +79,7 @@ function generateTheme(themeName, glazeName, useInkNeutrals = false) {
   
   // Add glaze accent tokens
   const glaze = json.color.glaze[glazeName];
-  lines.push(`  /* Accent (glaze) */`);
+  lines.push(`  /* Accent (glaze) — fills keep the family voice */`);
   lines.push(`  --glaze-accent-500: ${glaze['500'].value};`);
   
   // For Ink theme, use the ink 400 value
@@ -91,9 +91,12 @@ function generateTheme(themeName, glazeName, useInkNeutrals = false) {
     lines.push(`  --accent: var(--glaze-accent-500);`);
   }
   
-  // Add focus ring (accent-based)
-  lines.push(`  /* Focus ring */`);
-  lines.push(`  --focus-ring: var(--accent);`);
+  // Accent text: the step a user must read or see (links, selected states,
+  // focus ring). Verified >= 4.5:1 on tile by the build-time contrast check
+  // (docs/04 §3.2). Fills and text are deliberately different steps.
+  lines.push(`  /* Accent text and focus ring — the accessibility-safe accent */`);
+  lines.push(`  --accent-text: ${useInkNeutrals ? glaze['text-ink'].value : glaze['text-paper'].value};`);
+  lines.push(`  --focus-ring: var(--accent-text);`);
   
   // Add status colors
   const statusError = json.color.status.error;
