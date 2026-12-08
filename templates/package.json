@@ -1,0 +1,6 @@
+{
+  "name": "@mosaic/templates",
+  "version": "0.1.0",
+  "license": "CC-BY-4.0",
+  "description": "Built-in .mosaic.json templates for Mosaic workspaces"
+}

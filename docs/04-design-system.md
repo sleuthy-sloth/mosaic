@@ -55,7 +55,7 @@ Twelve steps in OKLCH with a slight warm hue (h ≈ 80, chroma ≤ 0.012) so the
 | 3 | `oklch(90% 0.007 80)` | `oklch(26% 0.009 80)` | borders (strong), inputs |
 | 4 | `oklch(84% 0.008 80)` | `oklch(32% 0.010 80)` | hairline borders |
 | 5 | `oklch(72% 0.009 80)` | `oklch(42% 0.010 80)` | disabled text, placeholders |
-| 6 | `oklch(58% 0.009 80)` | `oklch(58% 0.009 80)` | secondary text (min 4.5:1 on step 1; verify first at build — this pair is the tightest in the system and the step darkens to ~55% if it misses) |
+| 6 | `oklch(54% 0.009 80)` | `oklch(59% 0.009 80)` | secondary text (min 4.5:1 on step 1; verified at build — 58% measured 3.93:1 in Paper and 4.46:1 in Ink, so the steps moved to 54%/59%, which measure 4.64:1 and 4.65:1) |
 | 7 | `oklch(46% 0.008 80)` | `oklch(68% 0.008 80)` | |
 | 8 | `oklch(36% 0.007 80)` | `oklch(78% 0.007 80)` | |
 | 9 | `oklch(27% 0.006 80)` | `oklch(86% 0.006 80)` | |
@@ -78,6 +78,8 @@ Six accent families, the only saturated colours in the product. A workspace choo
 
 Accent text (links, selected states) must reach 4.5:1 on tile surfaces; the per-theme build check enforces this, and an amber accent on paper uses a darker step for text.
 
+**Build-time check, week 1:** with the correct WCAG math, the Paper-theme 500 steps of clay, moss, lake and amber do not reach 4.5:1 as accent text on tiles (measured 3.52, 3.45, 3.84 and 2.47), and amber also misses the 3:1 focus-ring minimum (2.62). Darkening the 500s is not an option either — clay at 4.5:1-compliant lightness would drop dark chip text to ~3.6:1. A darker per-family text/focus step in Paper is the likely fix; that decision is pending, and the contrast check reports these pairs as failures until it lands.
+
 ### 3.3 Status
 Status is shown with colour **and** shape:
 
@@ -93,6 +95,7 @@ Status is shown with colour **and** shape:
 - Body text ≥ 4.5:1; large text ≥ 3:1; UI boundaries and focus rings ≥ 3:1 against adjacent colours.
 - The focus ring is 2 px solid `--focus-ring` (accent-based, ≥ 3:1 on every surface) with a 2 px offset in `--surface-canvas`.
 - High-contrast theme: neutrals move to 0 and 11 extremes; borders become 2 px; glaze accent is replaced by full-contrast foreground.
+- The status colours are indicators shown with shape (§3.3), not text, so the build checks them at the 3:1 UI boundary rather than 4.5:1.
 
 ---
 
